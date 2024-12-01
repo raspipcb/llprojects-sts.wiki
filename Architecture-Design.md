@@ -1,3 +1,39 @@
+<style>
+body { counter-reset: h1counter h2counter h3counter h4counter h5counter h6counter; }
+
+h1 { counter-reset: h2counter; }
+h2 { counter-reset: h3counter; }
+h3 { counter-reset: h4counter; }
+h4 { counter-reset: h5counter; }
+h5 { counter-reset: h6counter; }
+h6 {}
+
+h2:before {
+    counter-increment: h2counter;
+    content: counter(h2counter) ".\0000a0\0000a0";
+}
+
+h3:before {
+    counter-increment: h3counter;
+    content: counter(h2counter) "." counter(h3counter) ".\0000a0\0000a0";
+}
+
+h4:before {
+    counter-increment: h4counter;
+    content: counter(h2counter) "." counter(h3counter) "." counter(h4counter) ".\0000a0\0000a0";
+}
+
+h5:before {
+    counter-increment: h5counter;
+    content: counter(h2counter) "." counter(h3counter) "." counter(h4counter) "." counter(h5counter) ".\0000a0\0000a0";
+}
+
+h6:before {
+    counter-increment: h6counter;
+    content: counter(h2counter) "." counter(h3counter) "." counter(h4counter) "." counter(h5counter) "." counter(h6counter) ".\0000a0\0000a0";
+}
+</style>
+
 The STS equipment is to provide an IP based emergency stop system for entertainment show laser display systems. Module design as each setup is different and can be scaled up and down depending on requirements.
 
 All equipment is being used in a live production environment subject to varying temperature ranges, humidity and vibrations. All designs should take this into account and provide backup and resilience to harsh environments in design.
@@ -21,10 +57,13 @@ Mounting holes   | minimum 4 x M3 mounting holes, or more
 * Master control board
 * STS E-Stop board
 * STS External Receiver board
-* EtherCon Mod board
+* etherCON Mod board
 
+### Master Control Board
 
-## STS E-Stop
+(coming)
+
+### STS E-Stop Board
 
 STS E-Stop is for remote input from user, to emergency stop system, push to start display information on TFT (or OLED) screen.
 Powered via PoE with optional DC input from local power supply.
@@ -57,8 +96,7 @@ Connectivity          | [Wiznet W5500 10/100M Ethernet PHY controller][w5500]
 Programming interface | USB Type-C
 Power supply          | [SDAPO DP9900(M) 9W PoE module][dp9900]
 
-
-## STS External Receiver
+### STS External Receiver Board
 
 STS External Receiver is the external interface to provide emergency stop signal to lasers.
 
@@ -105,6 +143,20 @@ flowchart LR
     poe --> phy
     poe --> relay
 ```
+
+### etherCON Mod PCB
+
+(coming)
+
+
+## Reference
+
+* [Espressif ESP32-S3 Microcontroller][esp32s3]
+* [Wiznet W5500 10/100M Ethernet PHY controller][w5500]
+* [SDAPO DP9900(M) 9W PoE module][dp9900]
+* [Waveshare 1.68in LCD via SPI][ws1.68lcd]
+* [Waveshare 1.3in LCD via SPI][ws1.3lcd]
+
 
 [esp32s3]: https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-WROOM-1U-N8R2/16162651
 [ws1.68lcd]: https://www.waveshare.com/wiki/1.69inch_LCD_Module
