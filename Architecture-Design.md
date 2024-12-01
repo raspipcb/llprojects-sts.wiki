@@ -60,6 +60,33 @@ Connectivity          | [Wiznet W5500 10/100M Ethernet PHY controller][w5500]
 Programming interface | USB Type-C
 Power supply          | [SDAPO DP9900(M) 9W PoE module][dp9900]
 
+```mermaid
+flowchart LR
+    rj45(((RJ45))) <--> magnet["RJ45 isolation
+        Transformer"]
+    magnet --> poe["DP9900M
+        PoE module"]
+    magnet <--(Ethernet)--> phy{"Wiznet W5500
+    PHY interface"}
+
+    usb((("USB
+        Type-C"))) --> mcu{"Espressif ESP32-S3
+        Microcontroller"}
+
+    subgraph core[Digital circuit]
+        phy <--(SPI)--> mcu
+    end
+
+    mcu --(SPI)--> display[["Waveshare
+        1.3inch or 1.68inch
+        LCD Module"]]
+    poe --> mcu
+    poe --> phy
+
+    mcu --(GPIOI)--> iconn(((IConnector)))
+    mcu --(GPIOI)--> mconn(((MConnector)))
+```
+
 ### STS External Receiver Board
 
 STS External Receiver is the external interface to provide emergency stop signal to lasers.
