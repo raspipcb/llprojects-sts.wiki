@@ -18,10 +18,13 @@ Mounting holes   | minimum 4 x M3 mounting holes, or more
 
 ## PCBs to Design
 
-* Master control board
-* STS E-Stop board
-* STS External Receiver board
-* etherCON Mod board
+Board                 | Master Control | STS E-Stop    | STS External Receiver | etherCON Mod
+----------------------|----------------|---------------|-----------------------|-------------
+Controller            | Raspberry CM5  | ESP32          | ESP32                 | N/A
+Display               | 4.3inch touch  | 1.3inch        | N/A                   | N/A
+Connectivity          | 1Gb Ethernet   | 100M Ethernet  | 100M Eth              | 1Gb Ethernet
+Programming interface | USB Type-C     | USB Type-C     | USB Type-C            | N/A
+Power supply          | PSU            | PoE            | PoE                   | PoE
 
 ### Master Control Board
 
@@ -52,7 +55,7 @@ Powered via PoE with optional DC input from local power supply.
 
 From the given requirement, the following architecture can be used.
 
-Device                | STS External Receiver
+Board                 | STS External Receiver
 ----------------------|---------------------------------------------
 Controller            | [Espressif ESP32-S3 Microcontroller][esp32s3]
 Display               | [Waveshare 1.68in LCD via SPI][ws1.68lcd] or [Waveshare 1.3in LCD via SPI][ws1.3lcd]
@@ -103,7 +106,7 @@ STS External Receiver is the external interface to provide emergency stop signal
 
 From the given requirement, the following architecture can be used.
 
-Device                | STS External Receiver
+Board                 | STS External Receiver
 ----------------------|---------------------------------------------
 Controller            | [Espressif ESP32-S3 Microcontroller][esp32s3]
 Display               | N/A
