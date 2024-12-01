@@ -24,15 +24,49 @@ Mounting holes   | minimum 4 x M3 mounting holes, or more
 * EtherCon Mod board
 
 
+## STS E-Stop
+
+STS E-Stop is for remote input from user, to emergency stop system, push to start display information on TFT (or OLED) screen.
+Powered via PoE with optional DC input from local power supply.
+
+* Mechanical requirements
+  - PTS (push-to-start) momentary button with RGB LED
+  - Screw terminal block for DC power input
+  - "I-conn" JST connector for internal connection for power, LED, and relay control
+* Functional requirements
+  + State 1: E-stopped
+    - Plunger LED is solid on
+    - PTS Button is solid RED
+    - Screen displays an icon and description, e.g. "#name E-Stop has #state" in RED color
+  + State 2: Restart
+    - Plunger LED pulsing on/off
+    - PTS button pulsing ORANGE
+    - Screen displays push-to-start info.
+  + State 3: Active
+    - Plunger LED is off
+    - PTS button is solid GREEN
+    - Screen displays an icon and description, e.g. "Laser system active", in GREEN color
+
+From the given requirement, the following architecture can be used.
+
+Device                | STS External Receiver
+----------------------|---------------------------------------------
+Controller            | [Espressif ESP32-S3 Microcontroller][esp32s3]
+Display               | [Waveshare 1.68in LCD via SPI][ws1.68lcd] or [Waveshare 1.3in LCD via SPI][ws1.3lcd]
+Connectivity          | [Wiznet W5500 10/100M Ethernet PHY controller][w5500]
+Programming interface | USB Type-C
+Power supply          | [SDAPO DP9900(M) 9W PoE module][dp9900]
+
+
 ## STS External Receiver
 
 STS External Receiver is the external interface to provide emergency stop signal to lasers.
 
-* Mechanical requirement
+* Mechanical requirements
   - metal housing like Neutrik NE8FF
   - 1 x Neutrik etherCON RJ45 connector
   - 1 x XLR 3P circular cable connector
-* Functional requirement
+* Functional requirements
   - PoE
   - 10/100M Ethernet
   - 1 x NC relay
@@ -42,10 +76,11 @@ From the given requirement, the following architecture can be used.
 
 Device                | STS External Receiver
 ----------------------|---------------------------------------------
-Controller            | Espressif ESP32-S3 Microcontroller
+Controller            | [Espressif ESP32-S3 Microcontroller][esp32s3]
+Display               | N/A
+Connectivity          | [Wiznet W5500 10/100M Ethernet PHY controller][w5500]
 Programming interface | USB Type-C
-Connectivity          | Wiznet W5500 10/100M Ethernet PHY controller
-Power supply          | SDAPO DP9900(M) 9W PoE module
+Power supply          | [SDAPO DP9900(M) 9W PoE module][dp9900]
 
 ```mermaid
 flowchart LR
@@ -70,3 +105,9 @@ flowchart LR
     poe --> phy
     poe --> relay
 ```
+
+[esp32s3]: https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-WROOM-1U-N8R2/16162651
+[ws1.68lcd]: https://www.waveshare.com/wiki/1.69inch_LCD_Module
+[ws1.3lcd]: https://www.waveshare.com/wiki/1.3inch_LCD_Module
+[w5500]: https://www.digikey.com/en/products/detail/wiznet/W5500/4425702
+[dp9900]: https://www.lcsc.com/product-detail/Ethernet-Modules_span-style-background-color-ff0-SDAPO-span-DP9900M-5V_C5380106.html
