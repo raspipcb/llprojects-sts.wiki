@@ -13,4 +13,12 @@ Color            | Black
 Silkscreen Color | White
 Silkscreen Text  | Board name, revision, and "Made in ..."
 Extra processing | Conformal coating
+Mounting holes   | minimum 4 x M3 mounting holes, or more
 
+
+## PCBs to Design
+
+* Master control board
+* STS E-Stop board
+* STS external receiver board
+* EtherCon Mod board
