@@ -34,8 +34,39 @@ STS External Receiver is the external interface to provide emergency stop signal
   - 1 x XLR 3P circular cable connector
 * Functional requirement
   - PoE
-  - 10/100M Ethernet PHY
-  - microcontroller
-  - USB Type-C for programming
+  - 10/100M Ethernet
   - 1 x NC relay
   - Electrical isolation between RJ45 and XLR connector, using optic or magnetic isolation
+
+From the given requirement, the following architecture can be used.
+
+Device                | STS External Receiver
+----------------------|---------------------------------------------
+Controller            | Espressif ESP32-S3 Microcontroller
+Programming interface | USB Type-C
+Connectivity          | Wiznet W5500 10/100M Ethernet PHY controller
+Power supply          | SDAPO DP9900(M) 9W PoE module
+
+```mermaid
+flowchart LR
+    rj45(((RJ45))) <--> magnet["RJ45 isolation
+        Transformer"]
+    magnet --> poe["DP9900M
+        PoE module"]
+    magnet <--(Ethernet)--> phy{"Wiznet W5500
+    PHY interface"}
+
+    usb((("USB
+        Type-C"))) --> mcu{"Espressif ESP32-S3
+        Microcontroller"}
+
+    subgraph core[Digital circuit]
+        phy <--(SPI)--> mcu
+        mcu --(GPIO)--> relay[Relay]
+    end
+
+    relay --> xlr(((3p XLR)))
+    poe --> mcu
+    poe --> phy
+    poe --> relay
+```
