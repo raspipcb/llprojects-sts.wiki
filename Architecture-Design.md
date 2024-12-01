@@ -53,6 +53,27 @@ Powered via PoE with optional DC input from local power supply.
     - PTS button is solid GREEN
     - Screen displays an icon and description, e.g. "Laser system active", in GREEN color
 
+```mermaid
+   stateDiagram
+   direction LR
+
+   accTitle: This is the accessible title
+   accDescr: This is an accessible description
+
+   classDef S_stopped fill:red,color:white,font-style:italic
+   classDef S_restart fill:orange,color:black,font-style:italic
+   classDef S_active fill:green,color:white,font-weight:bold,stroke-width:2px,stroke:yellow
+
+   [*]--> Stopped
+   Stopped --> Restart
+   Restart --> Active
+   Active --> Stopped
+
+   class Stopped S_stopped
+   class Restart S_restart
+   class Active S_active
+```
+
 From the given requirement, the following architecture can be used.
 
 Board                 | STS External Receiver
