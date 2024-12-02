@@ -28,7 +28,19 @@ Power supply          | PSU            | PoE            | PoE                   
 
 ### Master Control Board
 
-(coming)
+* Capacitive Display on front pannel via connector or direct mounting
+* Connect up other modules via MConnector, up to 6 modules
+  - Connect to internal UPS to feedback voltages, battery percentage, etc.
+  - Connect to power input module to read voltage and current draw
+  - Connect to rackcase control module controlling LEDs, fans, etc.
+* Firmware update via USB Type-C or web server
+* Host a embedded webpage to display information remotely
+* Dual RJ45 port for network connections
+* Ability to chain the secondary control board
+
+(component selection table is coming soon ...)
+
+(block diagram is coming soon ...)
 
 ### STS E-Stop Board
 
@@ -161,7 +173,7 @@ flowchart LR
 
 ### etherCON Mod PCB
 
-(coming)
+(withdrawn due to 1Gb Ethernet switching by using relays)
 
 
 ## Reference
